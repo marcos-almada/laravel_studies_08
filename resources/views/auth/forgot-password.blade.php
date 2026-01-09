@@ -5,7 +5,7 @@
 <div class="container mt-5">
         <div class="row justify-content-center">
             <div class="col-md-5 card p-5">
-                <form action="{{ route('password.email') }}" method="post">
+                <form action="{{ route('password.email') }}" method="post" novalidate>
                     @csrf
                     <p class="display-6 text-center">Recuperar Senha</p>
                     <div class="mb-3">
@@ -24,24 +24,14 @@
                 </form>
 
                 {{-- email success message --}}
-                @if (session('status'))
+                @if (session('status') || $errors->any())
                     <div class="text-center mt-5">
-                        <p>Um email foi enviado para o seu endereço de email com as instruções para recuperar sua senha.</p>
+                        <p>Se o email informado estiver cadastrado, você receberá um link para recuperar sua senha.</p>
                         <a href="{{ route('login') }}" class="btn btn-primary px-5">Retornar para login</a>
 
                     </div>
                 @endif
 
-                {{-- errors --}}
-                @if ($errors->any())
-                    <div class="alert alert-danger mt-4">
-                        <ul class="m-0">
-                            @foreach ($errors->all() as $error)
-                                <li>{{ $error }}</li>
-                            @endforeach
-                        </ul>
-                    </div>
-                @endif
             </div>
         </div>
     </div>
