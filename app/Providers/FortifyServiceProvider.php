@@ -50,5 +50,10 @@ class FortifyServiceProvider extends ServiceProvider
         Fortify::loginView(function () {
             return view('auth.login');
         });
+
+        // vamos definir a função que vai devolver a view de registo
+        Fortify::registerView(function () {
+            return view('auth.register');
+        });
     }
 }
